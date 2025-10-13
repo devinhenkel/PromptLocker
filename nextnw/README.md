@@ -2,17 +2,24 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, start a local Postgres (Docker) and run the dev server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install deps
+pnpm install
+
+# Start Postgres (Docker required)
+pnpm run db:up
+
+# Apply schema (first time)
+pnpm run prisma:generate
+# If Docker is unavailable, use any Postgres and set DATABASE_URL in nextnw/.env
+
+# Start the dev server
 pnpm dev
-# or
-bun dev
 ```
+
+To stop the database: `pnpm run db:down`.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
